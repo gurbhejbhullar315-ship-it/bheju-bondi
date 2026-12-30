@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BHEJU BONDI — Mining Slip Generator &amp; Scanner</title>
+<link rel="stylesheet" href="/style.css?v=3">
+</head>
+<body>
+<header class="appbar no-print">
+  <div class="brand"><span class="logo-dot">B</span> BHEJU BONDI</div>
+  <div class="appbar-actions">
+    <button id="btn-sample" type="button">Load sample</button>
+    <button id="btn-import" type="button">Import scanned PDF</button>
+    <input id="file-import" type="file" accept="application/pdf" hidden>
+    <button id="btn-scan" type="button">Scan QR</button>
+    <button id="btn-generate" type="button" class="primary">Generate slip</button>
+    <button id="btn-print" type="button">Print / PDF</button>
+  </div>
+</header>
+
+<div id="verify-banner" class="verify-banner" hidden>
+  ✓ Verified on this system — Verify ID <b id="verify-id"></b> ·
+  Generated <span id="verify-date"></span> · <span id="verify-status"></span>
+</div>
+
+<main id="app" class="layout">
+  <!-- ======================= FORM ======================= -->
+  <form id="slip-form" class="panel no-print" autocomplete="off">
+    <p class="hint">Fill the slip, check the live preview, then <b>Generate slip</b> to register it and print its QR verification code. Branding below is yours to edit — keep your own organisation name/logo here.</p>
+
+    <fieldset><legend>Branding &amp; slip</legend>
+      <label>Organisation logo (your own image, optional)<input name="logoFile" type="file" accept="image/*"></label>
+      <label>Organisation name<input name="orgName" value="Mining Dispatch System"></label>
+      <label>Sub heading<input name="orgSub" value="DEPARTMENT OF MINES &amp; GEOLOGY"></label>
+      <label>Slip title<input name="slipTitle" value="MINING SITE — T-FORM SLIP"></label>
+      <label>Badge text<input name="badge" value="T-FORM"></label>
+      <label>Order ID<input name="orderId" placeholder="Mine/District/Zone/Contractor/711/96"></label>
+      <label>Order date &amp; time<input name="orderDateTime"></label>
+      <label>Name of Query / Mine<input name="mineName"></label>
+      <label>Dispatch date<input name="dispatchDate"></label>
+      <label>Permit expiry date<input name="permitExpiry"></label>
+    </fieldset>
+
+    <fieldset><legend>Contract holder</legend>
+      <label>Name<input name="holderName"></label>
+      <label>Address<input name="holderAddress"></label>
+      <label>Date of contract<input name="contractDate"></label>
+      <label>Date of expiry of contract<input name="contractExpiry"></label>
+    </fieldset>
+
+    <fieldset><legend>Quantity</legend>
+      <label>Product<input name="product" value="Sand"></label>
+      <label>Quantity (MT)<input name="qtyMT" type="number" step="0.01" value="27.03"></label>
+      <label>CFT per MT<input name="cftPerMT" type="number" step="0.01" value="25"></label>
+      <label>Quantity (CFT)<input name="qtyCFT" type="number" step="0.01"></label>
+    </fieldset>
+
+    <fieldset><legend>Vehicle &amp; weighbridge</legend>
+      <label>Registration number<input name="vehicleReg"></label>
+      <label>Owner name<input name="ownerName"></label>
+      <label>Owner address<input name="ownerAddress" value="-"></label>
+      <label>Weighbridge slip no<input name="weighSlip" value="-"></label>
+      <label>Selected weighbridge<input name="weighbridge"></label>
+      <label>Initial weight, empty (KG)<input name="weightEmpty" type="number" step="1"></label>
+      <label>Initial captured at<input name="weightEmptyAt"></label>
+      <label>Initial photo<input name="photoEmpty" type="file" accept="image/*"></label>
+      <label>Final weight, loaded (KG)<input name="weightLoaded" type="number" step="1"></label>
+      <label>Final captured at<input name="weightLoadedAt"></label>
+      <label>Final photo<input name="photoLoaded" type="file" accept="image/*"></label>
+      <label>Number plate photo<input name="photoPlate" type="file" accept="image/*"></label>
+    </fieldset>
+
+    <fieldset><legend>Driver</legend>
+      <label>Driver name<input name="driverName"></label>
+      <label>Driver phone<input name="driverPhone"></label>
+    </fieldset>
+
+    <fieldset><legend>Destination</legend>
+      <label>Destination type<input name="destType" value="Consignee"></label>
+      <label>Name<input name="destName"></label>
+      <label>District<input name="destDistrict"></label>
+      <label>Address<input name="destAddress"></label>
+      <label>Mobile<input name="destMobile"></label>
+      <label>Aadhaar number (masked)<input name="destAadhaar" placeholder="XXXX9952"></label>
+    </fieldset>
+
+    <fieldset><legend>Travel</legend>
+      <label>Source district<input name="srcDistrict"></label>
+      <label>Destination district<input name="dstDistrict"></label>
+      <label>Travel time (minutes)<input name="travelTime" type="number" step="1"></label>
+    </fieldset>
+
+    <fieldset><legend>Billing</legend>
+      <label>Rate per CFT (₹)<input name="ratePerCFT" type="number" step="0.01" value="7.04"></label>
+      <label>GST (%)<input name="gstPct" type="number" step="0.1" value="5"></label>
+    </fieldset>
+
+    <fieldset><legend>Footer</legend>
+      <label>T-Form ID<input name="tformId"></label>
+      <label>Generated on<input name="generatedOn"></label>
+      <label>Note line 1<input name="noteLine1" value="This is a system-generated slip and does not require a physical signature."></label>
+      <label>Note line 2<input name="noteLine2" value="Authenticity and current validity can be verified using the QR code printed on this document."></label>
+    </fieldset>
+  </form>
+
+  <!-- ======================= PREVIEW ======================= -->
+  <section class="preview-wrap">
+    <div id="msg" class="msg no-print" hidden></div>
+    <div id="sheet" class="sheet"><!-- slip rendered by app.js --></div>
+    <details class="panel no-print" id="import-result" hidden>
+      <summary>Extracted text from imported scan</summary>
+      <pre id="import-text"></pre>
+    </details>
+    <details class="panel no-print" id="history-panel">
+      <summary>Registered slips on this system</summary>
+      <div id="history"></div>
+    </details>
+  </section>
+</main>
+
+<!-- QR camera scanner overlay -->
+<div id="scanner" class="scanner no-print" hidden>
+  <video id="scan-video" playsinline muted></video>
+  <p>Point the camera at a slip QR code… <button id="btn-scan-close" type="button">Close</button></p>
+  <p class="hint">No camera? Upload a photo/scan of the QR code instead: <input id="file-qr" type="file" accept="image/*"></p>
+</div>
+
+<script src="/app.js?v=3"></script>
+</body>
+</html>

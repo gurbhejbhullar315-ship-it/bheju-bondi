@@ -1,0 +1,80 @@
+:root{
+  --blue:#0b78ff; --ink:#14202e; --grey:#5c6873; --line:#dee2e6;
+  --band1:#2b3b8a; --band2:#5339a4; --panel:#f7f9fb;
+}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 "Segoe UI",system-ui,Arial,sans-serif;color:var(--ink);background:#e8ecf1}
+
+/* ---------- app chrome ---------- */
+.appbar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+  justify-content:space-between;padding:10px 16px;background:#101d33;color:#fff}
+.brand{font-weight:700;letter-spacing:.5px}
+.logo-dot{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;
+  background:linear-gradient(135deg,var(--band1),var(--band2));margin-right:6px}
+.appbar button,.scanner button{border:1px solid #ffffff55;background:#ffffff14;color:#fff;
+  padding:7px 12px;border-radius:7px;cursor:pointer;font:inherit}
+.appbar button.primary{background:var(--blue);border-color:var(--blue);font-weight:600}
+.appbar button:hover{filter:brightness(1.2)}
+.verify-banner{padding:10px 16px;background:#e5f6ec;border-bottom:1px solid #b7e3c8;font-size:14px}
+.layout{display:grid;grid-template-columns:minmax(320px,430px) 1fr;gap:18px;padding:18px;align-items:start}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+.panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}
+.hint{color:var(--grey);font-size:13px}
+fieldset{border:1px solid var(--line);border-radius:8px;margin:0 0 12px;padding:10px 12px 4px}
+legend{font-weight:600;color:var(--band1);padding:0 4px}
+fieldset label{display:block;font-size:13px;color:var(--grey);margin-bottom:9px}
+fieldset input{width:100%;margin-top:3px;padding:7px 9px;border:1px solid #c8d0d8;border-radius:6px;font:inherit;color:var(--ink)}
+fieldset input[type=file]{padding:4px 0;border:0}
+.msg{padding:10px 14px;border-radius:8px;margin-bottom:12px;background:#eaf3ff;border:1px solid #bcd8ff}
+.msg.err{background:#ffecec;border-color:#ffc4c4}
+.preview-wrap{min-width:0}
+#import-result,#history-panel{margin-top:12px}
+#import-text{white-space:pre-wrap;font-size:12px;max-height:300px;overflow:auto}
+#history button{display:block;width:100%;text-align:left;margin:4px 0;padding:7px 9px;border:1px solid var(--line);
+  border-radius:6px;background:var(--panel);cursor:pointer;font:inherit}
+.scanner{position:fixed;inset:auto 12px 12px auto;z-index:9;width:min(420px,92vw);background:#101d33;color:#fff;
+  border-radius:12px;padding:14px;box-shadow:0 12px 40px #0008}
+.scanner video{width:100%;border-radius:8px;background:#000}
+
+/* ---------- the slip (matches source layout) ---------- */
+.sheet{position:relative;background:#fff;border:1.6px solid #111;padding:14px 18px 20px;
+  max-width:794px;margin:0 auto;box-shadow:0 4px 24px #14202e22;overflow:hidden}
+.band{display:flex;align-items:center;gap:14px;padding:12px 16px;color:#fff;
+  background:linear-gradient(90deg,var(--band1),var(--band2))}
+.band .crest{width:56px;height:56px;flex:0 0 56px;border-radius:50%;background:#fff;
+  display:grid;place-items:center;border:2.5px solid #ffb74d;overflow:hidden;padding:3px}
+.band .crest svg{width:100%;height:100%}
+.band .crest img{width:100%;height:100%;object-fit:contain;border-radius:50%}
+.band .titles{flex:1;text-align:center}
+.band h1{margin:0;font-size:21px}
+.band .sub{font-size:10.5px;letter-spacing:1.2px;opacity:.92}
+.band .badge{border:1.5px solid #ffffff88;border-radius:9px;padding:10px 12px;font-weight:700;font-size:12px}
+.sheet .title{text-align:center;color:var(--blue);font-size:25px;font-weight:700;margin:16px 0 4px}
+.sheet hr{border:0;border-top:1px solid var(--line);margin:4px 0 12px}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:9px 10px;margin-bottom:14px}
+.kv .k{color:var(--grey);font-weight:600;font-size:14px}
+.kv .v{font-size:14px;overflow-wrap:anywhere}
+.qrblock{text-align:center;margin:16px 0 20px}
+.qrblock img{width:150px;height:150px;border:1px solid var(--line);border-radius:10px;padding:6px;background:#fff}
+.qrblock .scan{color:var(--grey);margin-top:6px}
+.qrblock .host{color:#0b5ed7;font-weight:700}
+h2.sec{color:var(--blue);font-weight:400;font-size:23px;margin:14px 0 6px 8px}
+table{width:100%;border-collapse:collapse;border:1px solid var(--line);margin-bottom:8px}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;font-size:14px;vertical-align:top;overflow-wrap:anywhere}
+td.k{font-weight:700;width:50%}
+td .cap{display:block;font-size:12px;font-weight:400;margin-top:2px}
+td .wt{font-weight:700;font-size:16px}
+td img.thumb{display:block;width:92px;height:70px;object-fit:cover;margin-top:6px;border:1px solid var(--line)}
+td img.plate{display:block;width:150px;height:96px;object-fit:cover;margin:2px auto;border:1px solid var(--line)}
+.foot{margin-top:18px;border:1px solid #cfdcf2;background:#eef3fa;border-radius:8px;padding:12px 16px;text-align:center;font-size:13.5px}
+.foot b{color:#23407c}
+.foot .muted{color:var(--grey)}
+
+/* ---------- print: only the slip ---------- */
+@media print{
+  body{background:#fff}
+  .no-print,.appbar,.verify-banner{display:none!important}
+  .layout{display:block;padding:0}
+  .sheet{box-shadow:none;border:1.6px solid #111;max-width:none}
+}
+@page{size:A4;margin:10mm}
